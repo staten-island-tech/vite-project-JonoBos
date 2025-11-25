@@ -5,7 +5,7 @@ import { setupCounter } from './counter.js'
 
 
 
-setupCounter(document.querySelector('#counter'))
+
 
 
 
@@ -79,22 +79,11 @@ const sportsBtn = document.querySelector('.SportsBtn')
 const output = document.querySelector('.app')
 
 function displayQuestionS(triviaQuestions){
-  scienceBtn.addEventListener("click",()=>{
+  output.insertAdjacentHTML = ""
+  currentQ = []
+  //push the button into list
 
-    output.innerHTML= "";
-   const newScience = triviaQuestions.filter(element=>element.genre==="Science");
 
-   newScience.forEach(element=>{
-    output.insertAdjacentHTML(
-      "beforeend",
-      `<div>${element.question} — ${element.genre}- ${element.options}</div>`
-                  
-            
-    )
-   })
-
-  
-  })
   
 }
 displayQuestionS(triviaQuestions);
