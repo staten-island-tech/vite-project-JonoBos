@@ -78,15 +78,90 @@ const entertainmentBtn = document.querySelector('.EntertainmentBtn')
 const sportsBtn = document.querySelector('.SportsBtn')
 const output = document.querySelector('.app')
 
-function displayQuestionS(triviaQuestions){
-  output.insertAdjacentHTML = ""
-  currentQ = []
-  //push the button into list
+function displayQuestion(triviaQuestions) {
+  scienceBtn.addEventListener('click', () => {
+    output.innerHTML = "";     
+
+    triviaQuestions.forEach(element => {
+      if (element.genre === "Science") {
+        const DomSelectors = `
+            ${element.genre}
+            ${element.question}
+            ${element.options}
+        `;
+        output.insertAdjacentHTML("beforeend", DomSelectors);
+      }
+    });
+  });
+
+  historyBtn.addEventListener('click', () => {
+    output.innerHTML = "";     
+
+    triviaQuestions.forEach(element => {
+      if (element.genre === "History") {
+        const DomSelectors = `
+            ${element.genre}
+            ${element.question}
+            ${element.options}
+        `;
+        output.insertAdjacentHTML("beforeend", DomSelectors);
+      }
+    });
+  });
+
+    geographyBtn.addEventListener('click', () => {
+    output.innerHTML = "";     
+
+    triviaQuestions.forEach(element => {
+      if (element.genre === "Geography") {
+        const DomSelectors = `
+            ${element.genre}
+            ${element.question}
+            ${element.options}
+        `;
+        output.insertAdjacentHTML("beforeend", DomSelectors);
+      }
+    });
+  });
+
+      entertainmentBtn.addEventListener('click', () => {
+    output.innerHTML = "";     
+
+    triviaQuestions.forEach(element => {
+      if (element.genre === "Entertainment") {
+        const DomSelectors = `
+            ${element.genre}
+            ${element.question}
+            ${element.options}
+        `;
+        output.insertAdjacentHTML("beforeend", DomSelectors);
+      }
+    });
+  });
+        sportsBtn.addEventListener('click', () => {
+    output.innerHTML = "";     
+
+    triviaQuestions.forEach(element => {
+      if (element.genre === "Sports") {
+        const DomSelectors = `
+            ${element.genre}
+            ${element.question}
+            ${element.options}
+        `;
+        output.insertAdjacentHTML("beforeend", DomSelectors);
+      }
+    });
+  });
 
 
-  
 }
-displayQuestionS(triviaQuestions);
 
+displayQuestion(triviaQuestions);
+
+const uinput = document.querySelector('.answer')
+function submitA(triviaQuestions){
+  
+
+}
 //display the question and options
 
