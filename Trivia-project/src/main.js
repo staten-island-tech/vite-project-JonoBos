@@ -71,7 +71,7 @@ const triviaQuestions = [
   { id: 50, genre: "Sports", question: "How many holes are there in a standard round of golf?", options: ["9", "12", "18", "24"], answer: "18" }
 ];
 
-const scienceBtn = document.querySelector('.ScienceBtn');
+const scienceBtn = document.querySelector('.ScienceBtn')
 const historyBtn = document.querySelector('.HistoryBtn')
 const geographyBtn = document.querySelector('.GeographyBtn')
 const entertainmentBtn = document.querySelector('.EntertainmentBtn')
@@ -158,8 +158,12 @@ function displayQuestion(triviaQuestions) {
 
 displayQuestion(triviaQuestions);
 
-const uinput = document.querySelector('.answer')
+const uInput = document.querySelector('.answer')
+const submitBtn = document.querySelector(".Submit")
+const form = document.querySelector(".user")
+const answers = []
 function submitA(triviaQuestions){
+
   
 
 }
