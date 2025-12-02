@@ -77,6 +77,7 @@ const geographyBtn = document.querySelector('.GeographyBtn')
 const entertainmentBtn = document.querySelector('.EntertainmentBtn')
 const sportsBtn = document.querySelector('.SportsBtn')
 const output = document.querySelector('.app')
+let currentIndex= 0
 
 function displayQuestion(triviaQuestions) {
   scienceBtn.addEventListener('click', () => {
@@ -158,14 +159,19 @@ function displayQuestion(triviaQuestions) {
 
 displayQuestion(triviaQuestions);
 
+
+
 const uInput = document.querySelector('.answer')
 const submitBtn = document.querySelector(".Submit")
 const form = document.querySelector(".user")
 const answers = []
-function submitA(triviaQuestions){
 
-  
+
+function submitA(triviaQuestions){
+  //display the first question
+
 
 }
+
 //display the question and options
 
