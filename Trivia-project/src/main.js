@@ -77,88 +77,46 @@ const geographyBtn = document.querySelector('.GeographyBtn')
 const entertainmentBtn = document.querySelector('.EntertainmentBtn')
 const sportsBtn = document.querySelector('.SportsBtn')
 const output = document.querySelector('.app')
-let currentIndex= 0
 
-function displayQuestion(triviaQuestions) {
-  scienceBtn.addEventListener('click', () => {
-    output.innerHTML = "";     
+let currentQuestions = [];
+let currentIndex = 0;
 
-    triviaQuestions.forEach(element => {
-      if (element.genre === "Science") {
-        const DomSelectors = `
-            ${element.genre}
-            ${element.question}
-            ${element.options}
-        `;
-        output.insertAdjacentHTML("beforeend", DomSelectors);
-      }
-    });
-  });
+function displayQuestionList(triviaQuestions) {
 
-  historyBtn.addEventListener('click', () => {
-    output.innerHTML = "";     
+  function loadGenre(genre) {
+    currentQuestions = triviaQuestions.filter(q => q.genre === genre);
+    currentIndex = 0;
 
-    triviaQuestions.forEach(element => {
-      if (element.genre === "History") {
-        const DomSelectors = `
-            ${element.genre}
-            ${element.question}
-            ${element.options}
-        `;
-        output.insertAdjacentHTML("beforeend", DomSelectors);
-      }
-    });
-  });
+    displayOneQuestion();   // Show the first question
+  }
 
-    geographyBtn.addEventListener('click', () => {
-    output.innerHTML = "";     
-
-    triviaQuestions.forEach(element => {
-      if (element.genre === "Geography") {
-        const DomSelectors = `
-            ${element.genre}
-            ${element.question}
-            ${element.options}
-        `;
-        output.insertAdjacentHTML("beforeend", DomSelectors);
-      }
-    });
-  });
-
-      entertainmentBtn.addEventListener('click', () => {
-    output.innerHTML = "";     
-
-    triviaQuestions.forEach(element => {
-      if (element.genre === "Entertainment") {
-        const DomSelectors = `
-            ${element.genre}
-            ${element.question}
-            ${element.options}
-        `;
-        output.insertAdjacentHTML("beforeend", DomSelectors);
-      }
-    });
-  });
-        sportsBtn.addEventListener('click', () => {
-    output.innerHTML = "";     
-
-    triviaQuestions.forEach(element => {
-      if (element.genre === "Sports") {
-        const DomSelectors = `
-            ${element.genre}
-            ${element.question}
-            ${element.options}
-        `;
-        output.insertAdjacentHTML("beforeend", DomSelectors);
-      }
-    });
-  });
-
-
+  scienceBtn.addEventListener("click", () => loadGenre("Science"));
+  historyBtn.addEventListener("click", () => loadGenre("History"));
+  geographyBtn.addEventListener("click", () => loadGenre("Geography"));
+  entertainmentBtn.addEventListener("click", () => loadGenre("Entertainment"));
+  sportsBtn.addEventListener("click", () => loadGenre("Sports"));
 }
 
-displayQuestion(triviaQuestions);
+displayQuestionList(triviaQuestions);
 
+
+function displayOneQuestion() {
+  output.innerHTML = "";
+
+  let q = currentQuestions[currentIndex];
+
+
+
+  const DOMselectors= `
+    ${q.genre}
+    ${q.question}
+    ${q.options}
+  `;
+
+  output.insertAdjacentHTML("beforeend", DOMselectors, );
+
+  uInput.value = ""; // clear previous answer
+}
 
 
 const uInput = document.querySelector('.answer')
@@ -167,11 +125,4 @@ const form = document.querySelector(".user")
 const answers = []
 
 
-function submitA(triviaQuestions){
-  //display the first question
-
-
-}
-
-//display the question and options
 
