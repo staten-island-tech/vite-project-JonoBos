@@ -121,8 +121,37 @@ function displayOneQuestion() {
 
 const uInput = document.querySelector('.answer')
 const submitBtn = document.querySelector(".Submit")
-const form = document.querySelector(".user")
-const answers = []
+
+
+submitBtn.addEventListener("click", checkAnswer);
+
+function checkAnswer() {
+  e.preventDefault();
+
+  let userAnswer = uInput.value.trim();
+  let correctAnswer = currentQuestions[currentIndex].answer;
+
+
+  if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+    output.insertAdjacentHTML("beforeend", `<p>Correct!</p>`);
+  } else {
+    output.insertAdjacentHTML("beforeend", `<p>Wrong kid!</p>`);
+  }
+
+  // Go to next question after a short delay
+  setTimeout(() => {
+    currentIndex++;
+
+    if (currentIndex < currentQuestions.length) {
+      displayOneQuestion();
+    } else {
+      output.innerHTML = `<h3>U finished</h3>`;
+    }
+  }, 1000);
+
+  uInput.value = "";
+}
+
 
 
 
