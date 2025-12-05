@@ -87,7 +87,7 @@ function displayQuestionList(triviaQuestions) {
     currentQuestions = triviaQuestions.filter(q => q.genre === genre);
     currentIndex = 0;
 
-    displayOneQuestion();   // Show the first question
+    displayOneQuestion();   
   }
 
   scienceBtn.addEventListener("click", () => loadGenre("Science"));
@@ -115,42 +115,19 @@ function displayOneQuestion() {
 
   output.insertAdjacentHTML("beforeend", DOMselectors, );
 
-  uInput.value = ""; // clear previous answer
+  uInput.value = ""; 
 }
 
 
 const uInput = document.querySelector('.answer')
 const submitBtn = document.querySelector(".Submit")
 
-
-submitBtn.addEventListener("click", checkAnswer);
-
-function checkAnswer() {
-  e.preventDefault();
-
-  let userAnswer = uInput.value.trim();
-  let correctAnswer = currentQuestions[currentIndex].answer;
-
-
-  if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
-    output.insertAdjacentHTML("beforeend", `<p>Correct!</p>`);
-  } else {
-    output.insertAdjacentHTML("beforeend", `<p>Wrong kid!</p>`);
-  }
-
-  // Go to next question after a short delay
-  setTimeout(() => {
-    currentIndex++;
-
-    if (currentIndex < currentQuestions.length) {
-      displayOneQuestion();
-    } else {
-      output.innerHTML = `<h3>U finished</h3>`;
-    }
-  }, 1000);
-
-  uInput.value = "";
-}
+//make a sumbit function
+//add event listener to sumbit button and add the answers to a list
+//if a different genre button is click the answers saved to the list get erased
+//use the index number in the function to see if the correctly matched index number to qeustion nunber to see if the answers match
+//if they match show correct if not say false
+//ex. does question 5 answers list match the answer of the user in the correct index
 
 
 
