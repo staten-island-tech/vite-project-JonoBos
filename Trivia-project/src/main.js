@@ -77,6 +77,8 @@ const geographyBtn = document.querySelector('.GeographyBtn')
 const entertainmentBtn = document.querySelector('.EntertainmentBtn')
 const sportsBtn = document.querySelector('.SportsBtn')
 const output = document.querySelector('.app')
+const uInput = document.querySelector('.answer');
+const submitBtn = document.querySelector(".Submit");
 
 let currentQuestions = [];
 let currentIndex = 0;
@@ -105,22 +107,45 @@ function displayOneQuestion() {
 
   let q = currentQuestions[currentIndex];
 
-
-
-  const DOMselectors= `
+  const DOMselectors = `
     ${q.genre}
     ${q.question}
     ${q.options}
+  
   `;
 
-  output.insertAdjacentHTML("beforeend", DOMselectors, );
+  output.insertAdjacentHTML("beforeend", DOMselectors);
 
-  uInput.value = ""; 
+  // Only clear input IF IT EXISTS
+  if (uInput) {
+    uInput.value = "";
+  }
 }
 
 
-const uInput = document.querySelector('.answer')
-const submitBtn = document.querySelector(".Submit")
+
+submitBtn.addEventListener("click", submitA);
+
+function submitA() {
+  let userAnswer = uInput.value.trim().toLowerCase();
+  let correctAnswer = currentQuestions[currentIndex].answer.toLowerCase();
+
+  if (userAnswer === correctAnswer) {
+    alert("Ur right");
+  } else {
+    alert("Wrong lol Correct answer: " + correctAnswer);
+  }
+
+  currentIndex++;
+
+  if (currentIndex < currentQuestions.length) {
+    displayOneQuestion();
+  } else {
+    output.innerHTML = "<h2> Go to another category dude</h2></h2>";
+  }
+
+  uInput.value = "";
+}
 
 //make a sumbit function
 //add event listener to sumbit button and add the answers to a list
