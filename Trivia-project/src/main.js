@@ -71,13 +71,14 @@ const triviaQuestions = [
   { id: 50, genre: "Sports", question: "How many holes are there in a standard round of golf?", options: ["9", "12", "18", "24"], answer: "18" }
 ];
 
-const scienceBtn = document.querySelector('.ScienceBtn')
-const historyBtn = document.querySelector('.HistoryBtn')
-const geographyBtn = document.querySelector('.GeographyBtn')
-const entertainmentBtn = document.querySelector('.EntertainmentBtn')
-const sportsBtn = document.querySelector('.SportsBtn')
-const output = document.querySelector('.app')
-const uInput = document.querySelector('.answer');
+const scienceBtn = document.querySelector(".ScienceBtn");
+const historyBtn = document.querySelector(".HistoryBtn");
+const geographyBtn = document.querySelector(".GeographyBtn");
+const entertainmentBtn = document.querySelector(".EntertainmentBtn");
+const sportsBtn = document.querySelector(".SportsBtn");
+
+const output = document.querySelector(".app"); // IMPORTANT
+const uInput = document.querySelector(".answer"); 
 const submitBtn = document.querySelector(".Submit");
 
 let currentQuestions = [];
@@ -108,15 +109,13 @@ function displayOneQuestion() {
   let q = currentQuestions[currentIndex];
 
   const DOMselectors = `
-    ${q.genre}
-    ${q.question}
-    ${q.options}
-  
+    <h3>${q.genre}</h3>
+    <p>${q.question}</p>
+    ${q.options.map(opt => `<p>${opt}</p>`).join("")}
   `;
 
   output.insertAdjacentHTML("beforeend", DOMselectors);
 
-  // Only clear input IF IT EXISTS
   if (uInput) {
     uInput.value = "";
   }
@@ -127,8 +126,8 @@ function displayOneQuestion() {
 submitBtn.addEventListener("click", submitA);
 
 function submitA() {
-  let userAnswer = uInput.value.trim().toLowerCase();
-  let correctAnswer = currentQuestions[currentIndex].answer.toLowerCase();
+  let userAnswer = uInput.value;
+  let correctAnswer = currentQuestions[currentIndex].answer;
 
   if (userAnswer === correctAnswer) {
     alert("Ur right");
