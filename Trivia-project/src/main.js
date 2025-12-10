@@ -77,7 +77,7 @@ const geographyBtn = document.querySelector(".GeographyBtn");
 const entertainmentBtn = document.querySelector(".EntertainmentBtn");
 const sportsBtn = document.querySelector(".SportsBtn");
 
-const output = document.querySelector(".app"); // IMPORTANT
+const output = document.querySelector(".app"); 
 const uInput = document.querySelector(".answer"); 
 const submitBtn = document.querySelector(".Submit");
 
