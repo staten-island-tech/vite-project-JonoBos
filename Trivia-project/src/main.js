@@ -146,6 +146,13 @@ function submitA() {
   uInput.value = "";
 }
 
+
+const lightDark = document.querySelector(".lightDark");
+
+lightDark.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+});
+
 //make a sumbit function
 //add event listener to sumbit button and add the answers to a list
 //if a different genre button is click the answers saved to the list get erased
